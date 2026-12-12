@@ -31,8 +31,8 @@
         "locator": "Qualitative infinitude assertion in Hooley, On Artin’s conjecture, Section 1, p. 209, and Moree, Conjecture 1, p. 3, restricted to integer bases.",
         "path": "README.md",
         "prior_credit": "Emil Artin proposed the conjecture in 1927. Allan Cunningham reported earlier numerical observations for particular bases. Christopher Hooley proved infinitude under the extended Riemann hypothesis for the relevant Kummer fields. D. R. Heath-Brown proved that at least one of the bases 2, 3 and 5 works unconditionally. Skyler Niedzielski formalized Hooley’s conditional density results in Lean.",
-        "revision": "e8ebfad9595a33e6cf150efd08756cc508e325a2",
-        "sha256": "6eccce8a75c68bb401c88e89c2b4a1ec0f5e9524e8df4cbabd303f5dde2f6118"
+        "revision": "aabaee4030a16424af874fb8872408427ee91072",
+        "sha256": "c49153744d3b854e70bb35f809bc827c083f9220c0ebced8cc236646aa9aefb2"
       },
       "state": "preparing",
       "target_digest": "fceb910f12f61756e9e5d24003b47e5b2628659c23a082a37656f433ca55e43d"
