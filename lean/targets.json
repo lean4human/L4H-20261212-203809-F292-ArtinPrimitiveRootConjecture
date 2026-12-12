@@ -24,6 +24,30 @@
           "value": "形式化这一定性猜想，可以精确验证每个符合条件的整数是否都能在无穷多个素数模数下生成乘法群，并为证明或反例给出明确的判定目标。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is explicitly excluded and is already a square. One is a square. Minus one can generate only at the primes two and three. A square can generate only at two, and then exactly when it is odd. Any prime dividing the base gives order zero, including two when the base is even.",
+        "correspondence": {
+          "conclusion": "For each eligible base the set of primes for which the residue has full multiplicative order is infinite.",
+          "correspondence": "The universal integer binder and the three implications encode the admissible fixed base. Nat.Prime and the order equation encode membership in the set whose infinitude is asserted.",
+          "definitions": "Lean reduces the integer in ZMod p and uses its multiplicative order. For a prime modulus, its order equals p minus one exactly when its residue generates the group of units.",
+          "hypotheses": "The base is an integer distinct from zero and minus one and is subject to the integer nonsquare condition. The nonsquare condition also excludes positive one.",
+          "reviewer": "site-review-sPioGyJXPlteG2uBj1nkxrYR923PXZJNxhcpSY8mF08",
+          "scope": "This is the standalone qualitative conjecture. Hooley and Moree also state a stronger counting asymptotic. The fixed upstream parts.i asks for positive relative prime density. Positive relative prime density implies the registered conclusion, and the registered conclusion gives no quantitative growth rate.",
+          "source_statement": "The intake entry asks whether every eligible nonzero integer is a primitive root modulo infinitely many primes. Hooley records the same assertion on page 209, and Moree labels it the qualitative form in Conjecture 1 on page 3."
+        },
+        "dependencies": "The target imports Mathlib for integer arithmetic, IsSquare, prime natural numbers, modular reduction, orderOf, and Set.Infinite. The matching prime predicate is S in the fixed upstream file. Hooley’s number-field hypothesis belongs to the cited conditional results.",
+        "domains": "The base and any square witness range over all integers. The modulus ranges over natural numbers and is required to be prime. A negative nonsquare other than minus one is eligible. The units of ZMod p form the multiplicative group for each prime p.",
+        "evidence": {
+          "audit_sha256": "f49b16d5a147fef05addde34afd8cd84a458dc78f912b235d948847a6791f1d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd911dd9333ec85347f117f82afb025854d039f37a5b6039fb3e6482bda0db21"
+        },
+        "nonvacuity": "The bases two, minus four, and eight satisfy the hypotheses. The residue of minus four has order six modulo seven. An eligible base has only finitely many prime divisors, and the conjecture asks for infinitely many primes passing the full-order condition.",
+        "preparer": "site-publication-aabaee4030a16424af874fb8872408427ee91072",
+        "reviewer": "site-review-sPioGyJXPlteG2uBj1nkxrYR923PXZJNxhcpSY8mF08",
+        "source_sha256": "c49153744d3b854e70bb35f809bc827c083f9220c0ebced8cc236646aa9aefb2",
+        "target_digest": "fceb910f12f61756e9e5d24003b47e5b2628659c23a082a37656f433ca55e43d"
+      },
       "source": {
         "authors": [
           "Emil Artin"
@@ -34,7 +58,7 @@
         "revision": "aabaee4030a16424af874fb8872408427ee91072",
         "sha256": "c49153744d3b854e70bb35f809bc827c083f9220c0ebced8cc236646aa9aefb2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fceb910f12f61756e9e5d24003b47e5b2628659c23a082a37656f433ca55e43d"
     }
   }
