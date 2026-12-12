@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $a$ satisfying the assumptions below.",
+      "id": "integer-base",
+      "lean_fragment": "∀ a : ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a \\ne 0$",
+      "id": "nonzero",
+      "lean_fragment": "a ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a \\ne -1$",
+      "id": "minus-one",
+      "lean_fragment": "a ≠ -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a \\ne b^2$ for every $b \\in \\mathbb{Z}$.",
+      "id": "nonsquare",
+      "lean_fragment": "¬ IsSquare a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here this means that the residue of $a$ generates $(\\mathbb{Z}/p\\mathbb{Z})^\\times$, or equivalently has multiplicative order $p-1$.",
+      "id": "primitive-root",
+      "lean_fragment": "Nat.Prime p ∧ orderOf (a : ZMod p) = p - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many primes $p$ for which $a$ is a primitive root modulo $p$?",
+      "id": "infinitude",
+      "lean_fragment": "Set.Infinite {p : ℕ | Nat.Prime p ∧ orderOf (a : ZMod p) = p - 1}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aabaee4030a16424af874fb8872408427ee91072",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies the set of qualifying primes for each eligible integer and asks whether that set is infinite. It gives a precise target for a general proof or for a counterexample with only finitely many qualifying primes.",
+      "credit": "Allan Cunningham reported earlier numerical observations for particular bases. Emil Artin formulated the general conjecture in 1927. Christopher Hooley proved infinitude and a counting asymptotic under the extended Riemann hypothesis for the relevant number fields. D. R. Heath-Brown proved unconditionally that at least one of two, three, and five works for infinitely many primes. Skyler Niedzielski formalized Hooley’s conditional density results in Lean.",
+      "motivation": "Every prime modulus has a cyclic group of nonzero residues. Artin’s question fixes one integer and asks whether its residue generates that group for arbitrarily large primes.",
+      "statement": "Fix an integer $a$ satisfying the assumptions below. Are there infinitely many primes $p$ for which $a$ is a primitive root modulo $p$? Here this means that the residue of $a$ generates $(\\mathbb{Z}/p\\mathbb{Z})^\\times$, or equivalently has multiplicative order $p-1$.",
+      "title": "Artin’s primitive root conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个符合条件的整数定义相应的素数集，并询问该集合是否无限。它为一般性证明或只有有限多个合格素数的反例给出了明确目标。",
+      "credit": "Allan Cunningham 曾报告若干底数的数值观察。Emil Artin 于一九二七年提出一般猜想。Christopher Hooley 在相关数域的扩展黎曼假设下证明了无穷性，并给出了计数的渐近公式。D. R. Heath-Brown 无条件证明二、三、五中至少有一个是无穷多个素数模数下的原根。Skyler Niedzielski 用 Lean 形式化了 Hooley 的条件密度结果。",
+      "motivation": "每个素数模数的非零剩余类都构成循环群。Artin 固定一个整数，问它的剩余类能否在任意大的素数模数下生成这个群。",
+      "statement": "固定一个满足下列假设的整数 $a$。是否有无穷多个素数 $p$，使得 $a$ 是模 $p$ 的原根？也就是说，$a$ 的剩余类生成乘法群 $(\\mathbb{Z}/p\\mathbb{Z})^\\times$，等价地，其乘法阶为 $p-1$。",
+      "title": "Artin 原根猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-203809-F292-ArtinPrimitiveRootConjecture",
+  "review_scope": {
+    "boundary_cases": "Zero is explicitly excluded and is already a square. One is a square. Minus one can generate only at the primes two and three. A square can generate only at two, and then exactly when it is odd. Any prime dividing the base gives order zero, including two when the base is even.",
+    "correspondence": {
+      "conclusion": "For each eligible base the set of primes for which the residue has full multiplicative order is infinite.",
+      "correspondence": "The universal integer binder and the three implications encode the admissible fixed base. Nat.Prime and the order equation encode membership in the set whose infinitude is asserted.",
+      "definitions": "Lean reduces the integer in ZMod p and uses its multiplicative order. For a prime modulus, its order equals p minus one exactly when its residue generates the group of units.",
+      "hypotheses": "The base is an integer distinct from zero and minus one and is subject to the integer nonsquare condition. The nonsquare condition also excludes positive one.",
+      "reviewer": "site-review-sPioGyJXPlteG2uBj1nkxrYR923PXZJNxhcpSY8mF08",
+      "scope": "This is the standalone qualitative conjecture. Hooley and Moree also state a stronger counting asymptotic. The fixed upstream parts.i asks for positive relative prime density. Positive relative prime density implies the registered conclusion, and the registered conclusion gives no quantitative growth rate.",
+      "source_statement": "The intake entry asks whether every eligible nonzero integer is a primitive root modulo infinitely many primes. Hooley records the same assertion on page 209, and Moree labels it the qualitative form in Conjecture 1 on page 3."
+    },
+    "dependencies": "The target imports Mathlib for integer arithmetic, IsSquare, prime natural numbers, modular reduction, orderOf, and Set.Infinite. The matching prime predicate is S in the fixed upstream file. Hooley’s number-field hypothesis belongs to the cited conditional results.",
+    "domains": "The base and any square witness range over all integers. The modulus ranges over natural numbers and is required to be prime. A negative nonsquare other than minus one is eligible. The units of ZMod p form the multiplicative group for each prime p.",
+    "nonvacuity": "The bases two, minus four, and eight satisfy the hypotheses. The residue of minus four has order six modulo seven. An eligible base has only finitely many prime divisors, and the conjecture asks for infinitely many primes passing the full-order condition.",
+    "preparer": "site-publication-aabaee4030a16424af874fb8872408427ee91072",
+    "reviewer": "site-review-sPioGyJXPlteG2uBj1nkxrYR923PXZJNxhcpSY8mF08",
+    "source_sha256": "c49153744d3b854e70bb35f809bc827c083f9220c0ebced8cc236646aa9aefb2",
+    "target_digest": "fceb910f12f61756e9e5d24003b47e5b2628659c23a082a37656f433ca55e43d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Emil Artin"
+    ],
+    "locator": "Qualitative infinitude assertion in Hooley, On Artin’s conjecture, Section 1, p. 209, and Moree, Conjecture 1, p. 3, restricted to integer bases.",
+    "path": "README.md",
+    "prior_credit": "Emil Artin proposed the conjecture in 1927. Allan Cunningham reported earlier numerical observations for particular bases. Christopher Hooley proved infinitude under the extended Riemann hypothesis for the relevant Kummer fields. D. R. Heath-Brown proved that at least one of the bases 2, 3 and 5 works unconditionally. Skyler Niedzielski formalized Hooley’s conditional density results in Lean.",
+    "revision": "aabaee4030a16424af874fb8872408427ee91072",
+    "sha256": "c49153744d3b854e70bb35f809bc827c083f9220c0ebced8cc236646aa9aefb2"
+  },
+  "source_digest": "c49153744d3b854e70bb35f809bc827c083f9220c0ebced8cc236646aa9aefb2",
+  "sources": {
+    "README.md": {
+      "sha256": "c49153744d3b854e70bb35f809bc827c083f9220c0ebced8cc236646aa9aefb2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ a : ℤ, a ≠ 0 → a ≠ -1 → ¬ IsSquare a →\n  Set.Infinite {p : ℕ | Nat.Prime p ∧ orderOf (a : ZMod p) = p - 1}\n)\n",
+    "state": "preparing",
+    "target_digest": "fceb910f12f61756e9e5d24003b47e5b2628659c23a082a37656f433ca55e43d"
+  },
+  "target_id": "proposition"
+}
