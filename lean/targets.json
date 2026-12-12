@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-203809-F292-ArtinPrimitiveRootConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $a$ satisfying the assumptions below. Are there infinitely many primes $p$ for which $a$ is a primitive root modulo $p$? Here this means that the residue of $a$ generates $(\\mathbb{Z}/p\\mathbb{Z})^\\times$, or equivalently has multiplicative order $p-1$.",
+          "title": "Artin’s primitive root conjecture",
+          "value": "Formalizing the qualitative conjecture gives a precise target for a proof or a counterexample to the assertion that every eligible integer generates the multiplicative group modulo infinitely many primes."
+        },
+        "zh": {
+          "statement": "固定一个满足下列假设的整数 $a$。是否有无穷多个素数 $p$，使得 $a$ 是模 $p$ 的原根？也就是说，$a$ 的剩余类生成乘法群 $(\\mathbb{Z}/p\\mathbb{Z})^\\times$，等价地，其乘法阶为 $p-1$。",
+          "title": "Artin 原根猜想",
+          "value": "形式化这一定性猜想，可以精确验证每个符合条件的整数是否都能在无穷多个素数模数下生成乘法群，并为证明或反例给出明确的判定目标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Emil Artin"
+        ],
+        "locator": "Qualitative infinitude assertion in Hooley, On Artin’s conjecture, Section 1, p. 209, and Moree, Conjecture 1, p. 3, restricted to integer bases.",
+        "path": "README.md",
+        "prior_credit": "Emil Artin proposed the conjecture in 1927. Allan Cunningham reported earlier numerical observations for particular bases. Christopher Hooley proved infinitude under the extended Riemann hypothesis for the relevant Kummer fields. D. R. Heath-Brown proved that at least one of the bases 2, 3 and 5 works unconditionally. Skyler Niedzielski formalized Hooley’s conditional density results in Lean.",
+        "revision": "e8ebfad9595a33e6cf150efd08756cc508e325a2",
+        "sha256": "6eccce8a75c68bb401c88e89c2b4a1ec0f5e9524e8df4cbabd303f5dde2f6118"
+      },
+      "state": "preparing",
+      "target_digest": "fceb910f12f61756e9e5d24003b47e5b2628659c23a082a37656f433ca55e43d"
+    }
+  }
 }
